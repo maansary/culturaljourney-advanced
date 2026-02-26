@@ -77,6 +77,14 @@
       margin: 8px 0 0;
       color: #d9ece8;
       line-height: 1.7;
+      animation: heroSubtitleColor 4s linear infinite;
+    }
+    @keyframes heroSubtitleColor {
+      0% { color: #d9ece8; }
+      25% { color: #ffe2a8; }
+      50% { color: #b9f8e6; }
+      75% { color: #b9dfff; }
+      100% { color: #d9ece8; }
     }
     .hero-link {
       display: inline-block;
@@ -198,6 +206,10 @@
       overflow-wrap: anywhere;
       word-break: break-word;
       padding-inline-end: 4px;
+      flex: 1;
+      min-height: 0;
+      max-height: 180px;
+      overflow-y: auto;
     }
     .question-card {
       margin-top: 10px;
@@ -209,7 +221,7 @@
     }
     .question-card-inner {
       position: relative;
-      min-height: 210px;
+      min-height: 260px;
       transition: transform .55s ease;
       transform-style: preserve-3d;
     }
@@ -226,6 +238,7 @@
       backface-visibility: hidden;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .question-back {
       transform: rotateY(180deg);
@@ -235,6 +248,8 @@
     #stageStoryEn {
       font-size: .95rem;
       line-height: 1.65;
+      direction: ltr;
+      text-align: left;
     }
     .question-label {
       margin: 0 0 6px;
@@ -342,6 +357,13 @@
       padding: 10px;
       background: #fffdf8;
       margin-bottom: 10px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      transform-origin: center;
+    }
+    .side .stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 18px rgba(21, 49, 57, 0.14);
+      border-color: #cdb187;
     }
     .label {
       font-size: .82rem;
@@ -352,6 +374,16 @@
       font-weight: 800;
       font-size: 1.05rem;
       color: var(--ink);
+      display: inline-block;
+      transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .side .stat:hover .value {
+      transform: translateY(-5px) scale(1.08);
+      background: #ffffff;
+      color: #0f4d72;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(18, 70, 79, 0.22);
+      padding: 4px 10px;
     }
     .bar {
       margin-top: 8px;
@@ -483,7 +515,7 @@
       {
         title: "المحطة 1: قراءة البعد الاجتماعي لرمضان",
         category: "مناسبات دينية",
-        story: "ضمن ندوة طلابية متقدمة في ديربورن حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
+        story: "ضمن ندوة طلابية متقدمة في باترسون حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
         storyEn: "In an advanced student seminar in Dearborn on قراءة البعد الاجتماعي لرمضان, you are asked to explain differences between religious practice and social custom without judging. What is the most appropriate response?",
         choices: [
           "أقدّم تفسيرًا متوازنًا مع مثالين من سياقين مختلفين، وأوضح أن التنوع داخل المجتمع العربي جزء من الصورة.",
@@ -613,7 +645,7 @@
       {
         title: "المحطة 11: قراءة البعد الاجتماعي لرمضان",
         category: "مناسبات دينية",
-        story: "ضمن ندوة طلابية متقدمة في ديربورن حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
+        story: "ضمن ندوة طلابية متقدمة في ديترويت حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
         storyEn: "In an advanced student seminar in Dearborn on قراءة البعد الاجتماعي لرمضان, you are asked to explain differences between religious practice and social custom without judging. What is the most appropriate response?",
         choices: [
           "أقدّم تفسيرًا متوازنًا مع مثالين من سياقين مختلفين، وأوضح أن التنوع داخل المجتمع العربي جزء من الصورة.",
@@ -743,7 +775,7 @@
       {
         title: "المحطة 21: قراءة البعد الاجتماعي لرمضان",
         category: "مناسبات دينية",
-        story: "ضمن ندوة طلابية متقدمة في ديربورن حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
+        story: "ضمن ندوة طلابية متقدمة في أناهيم حول قراءة البعد الاجتماعي لرمضان، طُلب منكم توضيح الفروق بين الممارسة الدينية والعادة الاجتماعية من دون إصدار أحكام. ما الاستجابة الأنسب؟",
         storyEn: "In an advanced student seminar in Dearborn on قراءة البعد الاجتماعي لرمضان, you are asked to explain differences between religious practice and social custom without judging. What is the most appropriate response?",
         choices: [
           "أقدّم تفسيرًا متوازنًا مع مثالين من سياقين مختلفين، وأوضح أن التنوع داخل المجتمع العربي جزء من الصورة.",
@@ -808,7 +840,7 @@
       {
         title: "المحطة 26: تفاوض المجاملة في الدعوات",
         category: "ضيافة وعلاقات اجتماعية",
-        story: "في لقاء عائلي موسّع في ديربورن يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
+        story: "في لقاء عائلي موسّع في واشنطن العاصمة يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
         storyEn: "At an extended family gathering in Dearborn about تفاوض المجاملة في الدعوات, you notice a gap between polite language and actual intent among some attendees. What is the most culturally competent move?",
         choices: [
           "أردّ بلغة تقدير، أتحقق بلطف من المقصود، ثم أتصرف وفق السياق والعلاقة لا وفق العبارة الحرفية فقط.",
@@ -938,7 +970,7 @@
       {
         title: "المحطة 36: تفاوض المجاملة في الدعوات",
         category: "ضيافة وعلاقات اجتماعية",
-        story: "في لقاء عائلي موسّع في ديربورن يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
+        story: "في لقاء عائلي موسّع في نيويورك يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
         storyEn: "At an extended family gathering in Dearborn about تفاوض المجاملة في الدعوات, you notice a gap between polite language and actual intent among some attendees. What is the most culturally competent move?",
         choices: [
           "أردّ بلغة تقدير، أتحقق بلطف من المقصود، ثم أتصرف وفق السياق والعلاقة لا وفق العبارة الحرفية فقط.",
@@ -1068,7 +1100,7 @@
       {
         title: "المحطة 46: تفاوض المجاملة في الدعوات",
         category: "ضيافة وعلاقات اجتماعية",
-        story: "في لقاء عائلي موسّع في ديربورن يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
+        story: "في لقاء عائلي موسّع في شيكاغو يناقش تفاوض المجاملة في الدعوات، لاحظتم اختلافًا بين المجاملة اللفظية والنية الفعلية لدى بعض الحضور. ما التصرف الأكثر كفاءة ثقافيًا؟",
         storyEn: "At an extended family gathering in Dearborn about تفاوض المجاملة في الدعوات, you notice a gap between polite language and actual intent among some attendees. What is the most culturally competent move?",
         choices: [
           "أردّ بلغة تقدير، أتحقق بلطف من المقصود، ثم أتصرف وفق السياق والعلاقة لا وفق العبارة الحرفية فقط.",
@@ -1133,7 +1165,7 @@
       {
         title: "المحطة 51: التفاوض المهذب في السوق",
         category: "تسوق وتواصل يومي",
-        story: "أثناء موقف يومي في ديربورن حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
+        story: "أثناء موقف يومي في هيوستن حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
         storyEn: "During an everyday interaction in Dearborn about التفاوض المهذب في السوق, a misunderstanding occurs with a vendor about final price and tone. Which option is most effective culturally and linguistically?",
         choices: [
           "أعيد صياغة طلبي بهدوء، أذكر ما فهمته من العرض، وأطلب تأكيد السعر النهائي بلغة احترام.",
@@ -1263,7 +1295,7 @@
       {
         title: "المحطة 61: التفاوض المهذب في السوق",
         category: "تسوق وتواصل يومي",
-        story: "أثناء موقف يومي في ديربورن حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
+        story: "أثناء موقف يومي في لوس أنجلوس حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
         storyEn: "During an everyday interaction in Dearborn about التفاوض المهذب في السوق, a misunderstanding occurs with a vendor about final price and tone. Which option is most effective culturally and linguistically?",
         choices: [
           "أعيد صياغة طلبي بهدوء، أذكر ما فهمته من العرض، وأطلب تأكيد السعر النهائي بلغة احترام.",
@@ -1393,7 +1425,7 @@
       {
         title: "المحطة 71: التفاوض المهذب في السوق",
         category: "تسوق وتواصل يومي",
-        story: "أثناء موقف يومي في ديربورن حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
+        story: "أثناء موقف يومي في فيلادلفيا حول التفاوض المهذب في السوق، حصل سوء فهم بينكم وبين البائع حول السعر النهائي وطريقة الخطاب. ما الخيار الأكثر فعالية ثقافيًا ولغويًا؟",
         storyEn: "During an everyday interaction in Dearborn about التفاوض المهذب في السوق, a misunderstanding occurs with a vendor about final price and tone. Which option is most effective culturally and linguistically?",
         choices: [
           "أعيد صياغة طلبي بهدوء، أذكر ما فهمته من العرض، وأطلب تأكيد السعر النهائي بلغة احترام.",
@@ -1458,7 +1490,7 @@
       {
         title: "المحطة 76: تحليل نص أدبي من منظور ثقافي",
         category: "فنون وأدب",
-        story: "في جلسة قراءة متقدمة في ديربورن حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
+        story: "في جلسة قراءة متقدمة في سان دييغو حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
         storyEn: "In an advanced reading session in Dearborn on تحليل نص أدبي من منظور ثقافي, you are asked to connect artistic form with historical context without absolute claims. What is the best comment?",
         choices: [
           "أقترح تأويلًا مدعومًا بقرينة نصية، ثم أذكر تأويلًا بديلًا يظل ممكنًا ضمن السياق.",
@@ -1588,7 +1620,7 @@
       {
         title: "المحطة 86: تحليل نص أدبي من منظور ثقافي",
         category: "فنون وأدب",
-        story: "في جلسة قراءة متقدمة في ديربورن حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
+        story: "في جلسة قراءة متقدمة في دالاس حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
         storyEn: "In an advanced reading session in Dearborn on تحليل نص أدبي من منظور ثقافي, you are asked to connect artistic form with historical context without absolute claims. What is the best comment?",
         choices: [
           "أقترح تأويلًا مدعومًا بقرينة نصية، ثم أذكر تأويلًا بديلًا يظل ممكنًا ضمن السياق.",
@@ -1718,7 +1750,7 @@
       {
         title: "المحطة 96: تحليل نص أدبي من منظور ثقافي",
         category: "فنون وأدب",
-        story: "في جلسة قراءة متقدمة في ديربورن حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
+        story: "في جلسة قراءة متقدمة في فينيكس حول تحليل نص أدبي من منظور ثقافي، طُلب منكم تعليق يربط بين البنية الفنية والسياق التاريخي من دون أحكام قطعية. ما التعليق الأنسب؟",
         storyEn: "In an advanced reading session in Dearborn on تحليل نص أدبي من منظور ثقافي, you are asked to connect artistic form with historical context without absolute claims. What is the best comment?",
         choices: [
           "أقترح تأويلًا مدعومًا بقرينة نصية، ثم أذكر تأويلًا بديلًا يظل ممكنًا ضمن السياق.",
@@ -1783,7 +1815,7 @@
       {
         title: "المحطة 101: التنقل بين الفصحى واللهجة بوعي",
         category: "لغة ولهجات",
-        story: "في ورشة لغوية متقدمة في ديربورن عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
+        story: "في ورشة لغوية متقدمة في أتلانتا عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
         storyEn: "In an advanced language workshop in Dearborn on التنقل بين الفصحى واللهجة بوعي, a dialect expression causes confusion in the group. What is the most professional response?",
         choices: [
           "أطلب تعريف الاستخدام في سياقه، ثم أقدّم مقابله بالفصحى مع ملاحظة اختلاف النبرة بين المناطق.",
@@ -1913,7 +1945,7 @@
       {
         title: "المحطة 111: التنقل بين الفصحى واللهجة بوعي",
         category: "لغة ولهجات",
-        story: "في ورشة لغوية متقدمة في ديربورن عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
+        story: "في ورشة لغوية متقدمة في باترسون عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
         storyEn: "In an advanced language workshop in Dearborn on التنقل بين الفصحى واللهجة بوعي, a dialect expression causes confusion in the group. What is the most professional response?",
         choices: [
           "أطلب تعريف الاستخدام في سياقه، ثم أقدّم مقابله بالفصحى مع ملاحظة اختلاف النبرة بين المناطق.",
@@ -2043,7 +2075,7 @@
       {
         title: "المحطة 121: التنقل بين الفصحى واللهجة بوعي",
         category: "لغة ولهجات",
-        story: "في ورشة لغوية متقدمة في ديربورن عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
+        story: "في ورشة لغوية متقدمة في ديترويت عن التنقل بين الفصحى واللهجة بوعي، ظهرت عبارة لهجية سببت لبسًا داخل المجموعة. ما الاستجابة الأكثر احترافًا؟",
         storyEn: "In an advanced language workshop in Dearborn on التنقل بين الفصحى واللهجة بوعي, a dialect expression causes confusion in the group. What is the most professional response?",
         choices: [
           "أطلب تعريف الاستخدام في سياقه، ثم أقدّم مقابله بالفصحى مع ملاحظة اختلاف النبرة بين المناطق.",
@@ -2108,7 +2140,7 @@
       {
         title: "المحطة 126: تفكيك تعميم إعلامي",
         category: "حوار وتفكير نقدي",
-        story: "في مناظرة أكاديمية في ديربورن حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
+        story: "في مناظرة أكاديمية في أناهيم حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
         storyEn: "In an academic debate in Dearborn on تفكيك تعميم إعلامي, you are asked to respond to a broad claim that conflates individual cases with an entire society. What is the strongest response?",
         choices: [
           "أفكك التعميم بمثال مضاد وبيانات نوعية، ثم أعيد صياغة السؤال بصيغة أدق تسمح بالنقاش.",
@@ -2238,7 +2270,7 @@
       {
         title: "المحطة 136: تفكيك تعميم إعلامي",
         category: "حوار وتفكير نقدي",
-        story: "في مناظرة أكاديمية في ديربورن حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
+        story: "في مناظرة أكاديمية في واشنطن العاصمة حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
         storyEn: "In an academic debate in Dearborn on تفكيك تعميم إعلامي, you are asked to respond to a broad claim that conflates individual cases with an entire society. What is the strongest response?",
         choices: [
           "أفكك التعميم بمثال مضاد وبيانات نوعية، ثم أعيد صياغة السؤال بصيغة أدق تسمح بالنقاش.",
@@ -2368,7 +2400,7 @@
       {
         title: "المحطة 146: تفكيك تعميم إعلامي",
         category: "حوار وتفكير نقدي",
-        story: "في مناظرة أكاديمية في ديربورن حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
+        story: "في مناظرة أكاديمية في نيويورك حول تفكيك تعميم إعلامي، طُلب منكم الرد على رأي عام يخلط بين حالات فردية وصورة مجتمع كامل. ما الرد الأقوى؟",
         storyEn: "In an academic debate in Dearborn on تفكيك تعميم إعلامي, you are asked to respond to a broad claim that conflates individual cases with an entire society. What is the strongest response?",
         choices: [
           "أفكك التعميم بمثال مضاد وبيانات نوعية، ثم أعيد صياغة السؤال بصيغة أدق تسمح بالنقاش.",
@@ -2433,7 +2465,7 @@
       {
         title: "المحطة 151: تقاسم القيادة في فريق متعدد الخلفيات",
         category: "عمل جماعي ومجتمع",
-        story: "خلال مشروع مجتمعي متقدم في ديربورن عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
+        story: "خلال مشروع مجتمعي متقدم في شيكاغو عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
         storyEn: "During an advanced community project in Dearborn on تقاسم القيادة في فريق متعدد الخلفيات, the team disagrees on priorities and role distribution. What is the most useful next step?",
         choices: [
           "أعيد تحديد الهدف المشترك أولًا، ثم أقترح توزيعًا مرنًا للأدوار مع آلية مراجعة أسبوعية.",
@@ -2563,7 +2595,7 @@
       {
         title: "المحطة 161: تقاسم القيادة في فريق متعدد الخلفيات",
         category: "عمل جماعي ومجتمع",
-        story: "خلال مشروع مجتمعي متقدم في ديربورن عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
+        story: "خلال مشروع مجتمعي متقدم في هيوستن عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
         storyEn: "During an advanced community project in Dearborn on تقاسم القيادة في فريق متعدد الخلفيات, the team disagrees on priorities and role distribution. What is the most useful next step?",
         choices: [
           "أعيد تحديد الهدف المشترك أولًا، ثم أقترح توزيعًا مرنًا للأدوار مع آلية مراجعة أسبوعية.",
@@ -2693,7 +2725,7 @@
       {
         title: "المحطة 171: تقاسم القيادة في فريق متعدد الخلفيات",
         category: "عمل جماعي ومجتمع",
-        story: "خلال مشروع مجتمعي متقدم في ديربورن عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
+        story: "خلال مشروع مجتمعي متقدم في لوس أنجلوس عن تقاسم القيادة في فريق متعدد الخلفيات، اختلف الفريق حول الأولويات وتوزيع المسؤوليات. ما الخطوة الأجدى؟",
         storyEn: "During an advanced community project in Dearborn on تقاسم القيادة في فريق متعدد الخلفيات, the team disagrees on priorities and role distribution. What is the most useful next step?",
         choices: [
           "أعيد تحديد الهدف المشترك أولًا، ثم أقترح توزيعًا مرنًا للأدوار مع آلية مراجعة أسبوعية.",
@@ -2758,7 +2790,7 @@
       {
         title: "المحطة 176: اختيار صيغة مخاطبة رسمية",
         category: "آداب وسلوك",
-        story: "في مناسبة رسمية في ديربورن تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
+        story: "في مناسبة رسمية في فيلادلفيا تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
         storyEn: "At a formal event in Dearborn related to اختيار صيغة مخاطبة رسمية, you receive direct criticism in front of attendees. Which reply is most polite and effective?",
         choices: [
           "أشكر المتحدث على الملاحظة، أطلب توضيح النقطة المحددة، ثم أردّ بصيغة هادئة تحفظ كرامة الجميع.",
@@ -2888,7 +2920,7 @@
       {
         title: "المحطة 186: اختيار صيغة مخاطبة رسمية",
         category: "آداب وسلوك",
-        story: "في مناسبة رسمية في ديربورن تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
+        story: "في مناسبة رسمية في سان دييغو تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
         storyEn: "At a formal event in Dearborn related to اختيار صيغة مخاطبة رسمية, you receive direct criticism in front of attendees. Which reply is most polite and effective?",
         choices: [
           "أشكر المتحدث على الملاحظة، أطلب توضيح النقطة المحددة، ثم أردّ بصيغة هادئة تحفظ كرامة الجميع.",
@@ -3018,7 +3050,7 @@
       {
         title: "المحطة 196: اختيار صيغة مخاطبة رسمية",
         category: "آداب وسلوك",
-        story: "في مناسبة رسمية في ديربورن تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
+        story: "في مناسبة رسمية في دالاس تتعلق بـاختيار صيغة مخاطبة رسمية، واجهتم ملاحظة نقدية مباشرة أمام الحضور. ما الرد الأكثر لياقة وفاعلية؟",
         storyEn: "At a formal event in Dearborn related to اختيار صيغة مخاطبة رسمية, you receive direct criticism in front of attendees. Which reply is most polite and effective?",
         choices: [
           "أشكر المتحدث على الملاحظة، أطلب توضيح النقطة المحددة، ثم أردّ بصيغة هادئة تحفظ كرامة الجميع.",
@@ -3081,6 +3113,98 @@
         explain: "الاستجابة المتقدمة تجمع بين ضبط الانفعال، طلب الدقة، وصيانة العلاقة الاجتماعية."
       }
     ];
+
+    const advancedHighCategory = "المستوى المتقدم العالي";
+    const advancedHighTopics = [
+      "إدارة نقاش حساس متعدد المواقف",
+      "تحليل خطاب إعلامي متحيز",
+      "التوسط بين رأيين متعارضين",
+      "تفكيك افتراضات ثقافية ضمنية",
+      "صياغة موقف نقدي متوازن",
+      "قراءة الفروق بين الرسمي وغير الرسمي",
+      "اختيار سجل لغوي مناسب للجمهور",
+      "تقييم مصداقية مصادر متباينة",
+      "إعادة تأطير خلاف اجتماعي",
+      "بناء حجة مدعومة بأمثلة دقيقة"
+    ];
+    const advancedHighCities = [
+      "شيكاغو",
+      "هيوستن",
+      "نيويورك",
+      "لوس أنجلوس",
+      "فيلادلفيا",
+      "سان دييغو",
+      "دالاس",
+      "أتلانتا",
+      "فينيكس",
+      "سان أنطونيو",
+      "سان خوسيه",
+      "أوستن",
+      "جاكسونفيل",
+      "فورت وورث",
+      "كولومبوس",
+      "شارلوت",
+      "إنديانابوليس",
+      "سياتل",
+      "دنفر",
+      "واشنطن العاصمة",
+      "بوسطن",
+      "ناشفيل",
+      "ديترويت",
+      "أوكلاهوما سيتي",
+      "بورتلاند",
+      "لاس فيغاس",
+      "ممفيس",
+      "لويفيل",
+      "بالتيمور",
+      "ميلووكي",
+      "ألباكركي",
+      "توسان",
+      "فريسنو",
+      "ساكرامنتو",
+      "كانساس سيتي",
+      "لونغ بيتش",
+      "ميامي",
+      "أوماها",
+      "أوكلاند",
+      "مينيابوليس",
+      "تولسا",
+      "تامبا",
+      "نيو أورلينز",
+      "ويتشيتا",
+      "كليفلاند",
+      "باكرسفيلد",
+      "أورورا",
+      "آناهايم",
+      "هونولولو",
+      "رالي"
+    ];
+
+    function buildAdvancedHighStages(total) {
+      const startNumber = stages.length + 1;
+      const generated = [];
+      for (let i = 0; i < total; i += 1) {
+        const topic = advancedHighTopics[i % advancedHighTopics.length];
+        const city = advancedHighCities[i % advancedHighCities.length];
+        const stageNumberText = startNumber + i;
+        generated.push({
+          title: `المحطة ${stageNumberText}: ${topic}`,
+          category: advancedHighCategory,
+          story: `في حلقة نقاش أكاديمي متقدم في ${city} حول ${topic}، طُلب منكم تقديم موقف يوازن بين الدقة اللغوية والوعي الثقافي مع تفسير البدائل بوضوح. ما الاستجابة الأقرب لمعيار ACTFL Advanced High؟`,
+          storyEn: `In an advanced academic discussion in ${city} on ${topic}, you are asked to present a position that balances linguistic precision and cultural awareness while clearly evaluating alternatives. Which response best matches ACTFL Advanced High performance?`,
+          choices: [
+            "أبني طرحًا مترابطًا يفسّر الموقف من أكثر من زاوية، أقارن البدائل بمعايير واضحة، وأختم بخلاصة دقيقة تراعي السياق الثقافي.",
+            "أختار رأيًا واحدًا بسرعة وأكرر الفكرة نفسها دون تحليل الاختلافات أو أثر السياق.",
+            "أتجنب اتخاذ موقف واضح وأكتفي بتعليقات عامة حتى لا أتحمل مسؤولية التحليل."
+          ],
+          correct: 0,
+          explain: "في مستوى Advanced High، المطلوب خطاب مترابط تحليلي يوازن بين الدقة اللغوية والتفسير الثقافي متعدد الزوايا."
+        });
+      }
+      return generated;
+    }
+
+    stages.push(...buildAdvancedHighStages(50));
 
     const stageTitle = document.getElementById("stageTitle");
     const stageCategory = document.getElementById("stageCategory");
@@ -3298,7 +3422,11 @@
           "سان دييغو": "San Diego",
           "دالاس": "Dallas",
           "أتلانتا": "Atlanta",
-          "فينيكس": "Phoenix"
+          "فينيكس": "Phoenix",
+          "ديترويت": "Detroit",
+          "باترسون": "Paterson",
+          "أناهيم": "Anaheim",
+          "واشنطن العاصمة": "Washington, D.C."
         };
         const themeAr = match[1];
         const cityAr = match[2];
